@@ -1,25 +1,20 @@
-import React, { useState } from 'react';
-import Header from './component/Header';
-import HeroBanner from './component/HeroBanner';
-import ProductList from './component/ProductList';
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Login from './component/Login';
+import ListPage from './component/ListPage';
+import ManagePage from './component/ManagePage';
 
 function App() {
-  const [cartCount, setCartCount] = useState(0);
-
-  const handleAddToCart = (product) => {
-    setCartCount((prevCount) => prevCount + 1);
-  };
-
-  return (
-    <div className="App bg-light min-vh-100">
-      <Header cartCount={cartCount} />
-      <HeroBanner />
-      <ProductList onAddToCart={handleAddToCart} />
-      <footer className="bg-dark text-white text-center py-3 mt-5">
-        <p className="mb-0">© 2026 Store. All rights reserved.</p>
-      </footer>
-    </div>
-  );
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="/subjects" element={<ListPage />} />
+                <Route path="/questions/:id" element={<ManagePage />} />
+                <Route path="*" element={<Navigate to="/login" replace />} />
+            </Routes>
+        </BrowserRouter>
+    );
 }
 
 export default App;
